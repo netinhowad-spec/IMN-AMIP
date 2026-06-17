@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Documentação — IMN · AMIP</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root{
+  --bg:#F5F2EA;
+  --surface:#FFFFFF;
+  --surface-soft:#FBF9F4;
+  --ink:#1E2A28;
+  --ink-soft:#5C6B68;
+  --ink-faint:#92998F;
+  --border:#E4DECF;
+  --green:#2D8F6F;
+  --green-bg:#E3F2EB;
+  --amber:#C8862A;
+  --amber-bg:#FBEFDA;
+  --coral:#C84A41;
+  --coral-bg:#FBE6E3;
+  --gray-bg:#ECE9E0;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,30,28,.04), 0 8px 24px -12px rgba(20,30,28,.12);
+  /* company theme (default IMN) */
+  --primary:#0F4C5C;
+  --primary-deep:#0A363F;
+  --primary-light:#DCEAEA;
+}
+body.theme-amip{
+  --primary:#5B3F7A;
+  --primary-deep:#3B2754;
+  --primary-light:#EBE2F2;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  font-size:14.5px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  transition:background .2s;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px;}
+
+/* ---------- Header ---------- */
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:14px;}
+.brand-mark{flex:none;transition:background .2s;}
+.brand h1{font-family:'Fraunces',serif;font-weight:600;font-size:26px;letter-spacing:-.2px;margin:0;color:var(--primary-deep);}
+.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft);padding-top:8px;}
+.legend .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:-1px;}
+
+.pulse{width:100%;height:30px;margin:18px 0 8px;opacity:.55;}
+.pulse path{fill:none;stroke:var(--coral);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:340;stroke-dashoffset:340;animation:draw 2.6s ease-in-out infinite;}
+@keyframes draw{0%{stroke-dashoffset:340;}45%{stroke-dashoffset:0;}100%{stroke-dashoffset:0;opacity:0;}}
+@media (prefers-reduced-motion: reduce){ .pulse path{animation:none;stroke-dashoffset:0;} }
+
+/* ---------- Stat cards ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 26px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);}
+.stat-card .num{font-family:'Fraunces',serif;font-size:25px;font-weight:600;color:var(--primary-deep);}
+.stat-card .lbl{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+.stat-card.alert .num{color:var(--coral);}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr);}}
+
+/* ---------- Company tabs ---------- */
+.tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.tab{flex:1 1 260px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;cursor:pointer;text-align:left;transition:border-color .15s, transform .1s;font-family:'Inter',sans-serif;position:relative;overflow:hidden;}
+.tab:hover{transform:translateY(-1px);}
+.tab.active{border-color:var(--primary);background:var(--primary-light);}
+.tab .tab-name{font-weight:600;font-size:14.5px;color:var(--primary-deep);}
+.tab .tab-meta{font-size:12px;color:var(--ink-soft);margin-top:4px;}
+.tab .bar{height:6px;border-radius:4px;background:var(--gray-bg);margin-top:10px;overflow:hidden;}
+.tab .bar>span{display:block;height:100%;background:var(--green);}
+.tab.tab-imn .bar>span{background:#0F4C5C;}
+.tab.tab-amip .bar>span{background:#5B3F7A;}
+.tab-strip{position:absolute;left:0;top:0;bottom:0;width:5px;}
+.tab.tab-imn .tab-strip{background:#0F4C5C;}
+.tab.tab-amip .tab-strip{background:#5B3F7A;}
+
+/* ---------- Toolbar ---------- */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.toolbar-left{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.btn{font-family:'Inter',sans-serif;font-size:13px;font-weight:600;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:8px 13px;cursor:pointer;transition:background .12s;}
+.btn:hover{background:var(--surface-soft);}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary);}
+.btn.primary:hover{background:var(--primary-deep);}
+.check-pill{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);cursor:pointer;user-select:none;}
+
+/* ---------- Alerts ---------- */
+.alert-section{margin-bottom:18px;}
+.alert-section-title{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin:0 0 8px 2px;}
+.alert-card{display:flex;gap:12px;align-items:flex-start;background:var(--coral-bg);border:1px solid #EFC4BE;border-left:4px solid var(--coral);border-radius:10px;padding:12px 14px;margin-bottom:8px;}
+.alert-card .badge-new{background:var(--coral);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;flex:none;margin-top:2px;}
+.alert-body{flex:1;min-width:0;}
+.alert-body .a-title{font-weight:600;color:var(--primary-deep);font-size:14px;}
+.alert-body .a-meta{font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
+.alert-body .a-obs{font-size:13px;margin-top:6px;color:var(--ink);}
+.alert-flag{display:inline-block;margin-top:6px;font-size:11.5px;background:#fff;border:1px solid var(--border);border-radius:6px;padding:2px 7px;color:var(--primary-deep);}
+.alert-actions{display:flex;flex-direction:column;gap:6px;flex:none;}
+.alert-actions button{white-space:nowrap;}
+
+/* ---------- Accounts ---------- */
+.account-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden;box-shadow:var(--shadow);border-left:4px solid var(--border);}
+.account-card.status-zerada{border-left-color:#7C8FB8;}
+.account-card.status-encerrada{border-left-color:#8A8378;}
+.account-header{width:100%;display:flex;align-items:center;gap:10px;padding:13px 14px;background:none;border:none;cursor:pointer;text-align:left;font-family:'Inter',sans-serif;flex-wrap:wrap;}
+.acct-chip{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;color:var(--primary-deep);background:var(--primary-light);border-radius:7px;padding:4px 8px;flex:none;white-space:nowrap;}
+.acct-bank{font-size:11px;color:var(--ink-soft);background:var(--gray-bg);border-radius:6px;padding:3px 7px;flex:none;white-space:nowrap;}
+.acct-name{font-weight:600;font-size:14px;color:var(--ink);flex:1;min-width:100px;}
+.acct-status-badge{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:6px;padding:3px 7px;flex:none;}
+.acct-status-badge.zerada{background:#E8EDF8;color:#465A8C;}
+.acct-status-badge.encerrada{background:#ECEAE5;color:#6B6457;}
+.acct-progress{display:flex;align-items:center;gap:8px;flex:none;}
+.acct-progress .bar{width:80px;height:6px;border-radius:4px;background:var(--gray-bg);overflow:hidden;}
+.acct-progress .bar>span{display:block;height:100%;background:var(--green);}
+.acct-progress .txt{font-size:11.5px;color:var(--ink-soft);white-space:nowrap;}
+.chevron{transition:transform .18s;color:var(--ink-faint);flex:none;}
+.account-card.open .chevron{transform:rotate(90deg);}
+.account-body{display:none;border-top:1px solid var(--border);padding:12px 14px 16px;}
+.account-card.open .account-body{display:block;}
+.table-scroll{overflow-x:auto;padding-bottom:4px;}
+
+table.doc-table{border-collapse:collapse;min-width:980px;}
+table.doc-table th, table.doc-table td{padding:4px 3px;text-align:center;}
+table.doc-table thead th{font-size:10.5px;color:var(--ink-faint);font-weight:600;text-transform:uppercase;letter-spacing:.03em;padding-bottom:8px;}
+table.doc-table thead th.doc-col{text-align:left;min-width:140px;}
+table.doc-table thead th.current{color:var(--primary);}
+table.doc-table tbody th{text-align:left;font-size:12.5px;font-weight:500;color:var(--ink);white-space:nowrap;padding-right:10px;}
+table.doc-table td.current-col{background:var(--surface-soft);border-radius:6px;}
+
+.cellbox{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:58px;}
+.sqrow{display:flex;gap:3px;}
+.sq{width:17px;height:17px;border-radius:4px;border:1px solid var(--border);background:#fff;font-size:9px;line-height:15px;text-align:center;padding:0;cursor:pointer;color:var(--ink-faint);font-weight:700;font-family:'Inter',sans-serif;}
+.sq:hover{filter:brightness(.96);}
+.sq.on.sq-e{background:var(--amber-bg);color:var(--amber);border-color:#EAD2A4;}
+.sq.on.sq-c{background:var(--green-bg);color:var(--green);border-color:#BFE2D2;}
+.sq.on.sq-d{background:var(--gray-bg);color:var(--ink-soft);border-color:var(--border);}
+.sq.disabled{opacity:.3;cursor:not-allowed;}
+.cell-status{font-size:8.5px;height:11px;color:var(--ink-faint);white-space:nowrap;}
+.cell-status.e{color:var(--amber);}
+.cell-status.c{color:var(--green);font-weight:600;}
+.cell-status.d{color:var(--ink-faint);}
+
+/* account detail mini-form */
+.detail-form{margin-top:16px;border-top:1px dashed var(--border);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.detail-form .full{grid-column:1/-1;}
+.detail-form label{display:block;font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-bottom:4px;}
+.detail-form input, .detail-form select, .detail-form textarea{
+  width:100%;border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-family:'Inter',sans-serif;
+  font-size:13px;background:var(--surface-soft);color:var(--ink);
+}
+.detail-form textarea{min-height:54px;resize:vertical;}
+.detail-form input:focus, .detail-form select:focus, .detail-form textarea:focus{outline:2px solid var(--primary);outline-offset:1px;}
+@media (max-width:600px){.detail-form{grid-template-columns:1fr;}}
+
+.empty-note{font-size:13px;color:var(--ink-soft);padding:18px;text-align:center;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);}
+
+/* ---------- Modals ---------- */
+.overlay{position:fixed;inset:0;background:rgba(20,30,28,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:50;}
+.overlay.show{display:flex;}
+.modal{background:var(--surface);border-radius:16px;max-width:420px;width:100%;padding:22px;box-shadow:0 20px 60px -10px rgba(0,0,0,.3);}
+.modal h3{margin:0 0 4px;font-family:'Fraunces',serif;font-size:19px;color:var(--primary-deep);font-weight:600;}
+.modal p.sub{margin:0 0 16px;font-size:13px;color:var(--ink-soft);}
+.field{margin-bottom:12px;}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:4px;}
+.field input, .field textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 10px;font-family:'Inter',sans-serif;font-size:13.5px;background:var(--surface-soft);color:var(--ink);}
+.field input:focus, .field textarea:focus{outline:2px solid var(--primary);outline-offset:1px;}
+.field textarea{resize:vertical;min-height:60px;}
+.field-check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;}
+.error-msg{color:var(--coral);font-size:12.5px;margin-top:6px;display:none;}
+.error-msg.show{display:block;}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--primary-deep);color:#fff;padding:10px 18px;border-radius:10px;font-size:13.5px;box-shadow:0 10px 30px -8px rgba(0,0,0,.4);opacity:0;transition:opacity .25s, transform .25s;pointer-events:none;z-index:60;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.footnote{margin-top:30px;font-size:12px;color:var(--ink-faint);text-align:center;}
+button:focus-visible, [tabindex]:focus-visible, select:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="var(--primary)"/>
+        <path d="M20 11v18M11 20h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Painel de Documentação Financeira</h1>
+      </div>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--ink-faint)"></span>Pendente</span>
+      <span><span class="dot" style="background:var(--amber)"></span>Enviado</span>
+      <span><span class="dot" style="background:var(--green)"></span>Confirmado</span>
+      <span><span class="dot" style="background:var(--ink-soft)"></span>Dispensado</span>
+    </div>
+  </div>
+
+  <svg class="pulse" viewBox="0 0 700 30" preserveAspectRatio="none">
+    <path d="M0,15 L120,15 L150,4 L175,26 L200,15 L700,15"/>
+  </svg>
+
+  <div class="stats" id="statsRow"></div>
+  <div class="tabs" id="tabsRow"></div>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <button class="btn" id="expandAllBtn">Expandir todas</button>
+      <button class="btn" id="collapseAllBtn">Recolher todas</button>
+      <label class="check-pill"><input type="checkbox" id="pendingFilter"> Mostrar apenas pendências</label>
+    </div>
+    <button class="btn primary" id="newBankBtn">+ Notificar novo banco</button>
+  </div>
+
+  <div class="alert-section" id="alertSection"></div>
+  <div id="accountsContainer"></div>
+
+  <p class="footnote">🔒 A confirmação é protegida por senha. Os dados deste painel ficam salvos e são os mesmos para qualquer pessoa que abra este painel — se for compartilhar com o financeiro para que ele marque os envios, lembre-se disso.</p>
+</div>
+
+<!-- Password modal -->
+<div class="overlay" id="pwOverlay">
+  <div class="modal">
+    <h3 id="pwTitle">Confirmar documento</h3>
+    <p class="sub" id="pwSub">Digite a senha para confirmar que o documento foi recebido e está correto.</p>
+    <div class="field">
+      <label for="pwInput">Senha</label>
+      <input type="password" id="pwInput" inputmode="numeric" autocomplete="off" maxlength="12">
+      <div class="error-msg" id="pwError">Senha incorreta. Tente novamente.</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="pwCancel">Cancelar</button>
+      <button class="btn primary" id="pwConfirm">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- New bank modal -->
+<div class="overlay" id="bankOverlay">
+  <div class="modal">
+    <h3>Notificar novo banco</h3>
+    <p class="sub">Registre aqui um banco/conta nova que o financeiro avisou por e-mail. Ele fica em alerta até você revisar e adicionar oficialmente ao painel.</p>
+    <div class="field">
+      <label for="bkConta">Número da conta</label>
+      <input type="text" id="bkConta" placeholder="Ex.: 577563090-0">
+    </div>
+    <div class="field">
+      <label for="bkVinculo">Vínculo / nome da conta</label>
+      <input type="text" id="bkVinculo" placeholder="Ex.: Lagarto Saúde II">
+    </div>
+    <div class="field">
+      <label for="bkBanco">Banco</label>
+      <input type="text" id="bkBanco" placeholder="Ex.: Caixa Econômica" value="Caixa Econômica">
+    </div>
+    <div class="field">
+      <label for="bkSender">Enviado por (financeiro)</label>
+      <input type="text" id="bkSender" placeholder="Nome de quem avisou">
+    </div>
+    <div class="field">
+      <label for="bkDate">Data do aviso</label>
+      <input type="date" id="bkDate">
+    </div>
+    <div class="field">
+      <label for="bkObs">Observação</label>
+      <textarea id="bkObs" placeholder="Detalhes do e-mail, motivo da nova conta, etc."></textarea>
+    </div>
+    <div class="field field-check">
+      <input type="checkbox" id="bkCompare">
+      <label for="bkCompare" style="margin:0;font-weight:400;">Sinalizar para avaliarmos alternativas bancárias</label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="bkCancel">Cancelar</button>
+      <button class="btn primary" id="bkConfirm">Registrar alerta</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA ================= */
+const VALID_PASSWORD = '052329';
+const MONTHS = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const DOC_TYPES = [
+  {key:'EXTRATO', label:'Extrato da conta'},
+  {key:'RELATORIO', label:'Relatório Excel'},
+  {key:'APLICACAO', label:'Aplicação financeira'}
+];
+const CURRENT_MONTH = new Date().getMonth();
+
+const DEFAULT_COMPANIES = {
+  IMN: {
+    label:'IMN', fullName:'Instituto Movimenta Nordeste',
+    accounts:[
+      {id:'imn-1', conta:'574722285-2', vinculo:'Conta Geral', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'imn-2', conta:'574722364-6', vinculo:'Esplanada', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'imn-3', conta:'574722461-8', vinculo:'Coração de Maria', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'imn-4', conta:'574722308-5', vinculo:'Itabaianinha', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'imn-5', conta:'574722564-9', vinculo:'Reserva 02', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'imn-6', conta:'574722962-8', vinculo:'Reserva 03', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'imn-7', conta:'574722509-6', vinculo:'Reserva 04', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+    ]
+  },
+  AMIP: {
+    label:'AMIP', fullName:'Associação de Modernização e Integralização Pública',
+    accounts:[
+      {id:'amip-1', conta:'576201428-9', vinculo:'Planaltina Saúde', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-2', conta:'576201972-8', vinculo:'Planaltino Educação', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-3', conta:'576674046-4', vinculo:'Irajuba', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-4', conta:'577563081-1', vinculo:'São Bras Projeto', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-5', conta:'577563082-0', vinculo:'São Bras Mentes Equi', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-6', conta:'576674167-3', vinculo:'Irajuba Educação', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-7', conta:'576200913-7', vinculo:'São Gonçalo', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-8', conta:'574722564-9', vinculo:'Reserva 2', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-9', conta:'574722962-8', vinculo:'Reserva 3', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-10', conta:'574722285-2', vinculo:'Reserva 1', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-11', conta:'574722308-5', vinculo:'Coração de Maria', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-12', conta:'577563076-5', vinculo:'Geral', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-13', conta:'576674413-3', vinculo:'Irajuba', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-14', conta:'576674312-9', vinculo:'Irajuba Saúde', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-15', conta:'577563079-0', vinculo:'São Braz Geral', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-16', conta:'576674524-5', vinculo:'Lagarto', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-17', conta:'576674997-6', vinculo:'Lagarto Educação', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-18', conta:'577563086-2', vinculo:'Porto Real', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-19', conta:'577563083-8', vinculo:'São Braz Saúde', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-20', conta:'576675178-4', vinculo:'Lagarto Saúde', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-21', conta:'576674828-7', vinculo:'Lagarto Assistência', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-22', conta:'577563077-3', vinculo:'Tobias Barreto', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-23', conta:'577563084-6', vinculo:'Reserva 4', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-24', conta:'577563085-4', vinculo:'Reserva 5', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-25', conta:'574722364-6', vinculo:'Esplanada', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+      {id:'amip-26', conta:'577563078-1', vinculo:'Teofilândia', banco:'Caixa Econômica', observacao:'', status:'ativa'},
+    ]
+  }
+};
+
+/* ================= STATE ================= */
+let state = {
+  accounts:{}, docStatus:{}, alerts:{},
+  activeCompany:'IMN', expanded:new Set(), pendingOnly:false,
+};
+let pwAction = null;
+
+/* ================= STORAGE HELPERS ================= */
+async function loadJSON(key, fallback){
+  try{ const res = await window.storage.get(key, true); return res ? JSON.parse(res.value) : fallback; }
+  catch(e){ return fallback; }
+}
+async function saveJSON(key, value){
+  try{ await window.storage.set(key, JSON.stringify(value), true); }
+  catch(e){ console.error(e); showToast('Não foi possível salvar agora. Verifique sua conexão.', true); }
+}
+
+function freshCell(){ return {s:'p', sd:null, vd:null}; }
+function freshDocStatusFor(accounts){
+  const obj={};
+  accounts.forEach(a=>{ obj[a.id]={}; DOC_TYPES.forEach(d=>{ obj[a.id][d.key]=Array.from({length:12}, freshCell); }); });
+  return obj;
+}
+function migrateAccounts(raw){
+  if(!raw) return null;
+  let list = raw;
+  if(Array.isArray(raw) && raw.length && raw[0].accounts){ // old grouped shape
+    list = raw.flatMap(g=>g.accounts);
+  }
+  return list.map(a=>({
+    id:a.id, conta:a.conta, vinculo:a.vinculo,
+    banco:a.banco || 'Caixa Econômica',
+    observacao:a.observacao || '',
+    status:a.status || 'ativa'
+  }));
+}
+function migrateCell(c){
+  if(!c) return freshCell();
+  let s = c.s;
+  if(s==='v') s='c'; // old "validado" -> "confirmado"
+  if(!['p','e','c','d'].includes(s)) s='p';
+  return {s, sd:c.sd||null, vd:c.vd||null};
+}
+function ensureDocStatusCoverage(company){
+  const accounts = state.accounts[company];
+  const ds = state.docStatus[company];
+  accounts.forEach(a=>{
+    if(!ds[a.id]){ ds[a.id]={}; DOC_TYPES.forEach(d=>{ ds[a.id][d.key]=Array.from({length:12}, freshCell); }); }
+    else{
+      DOC_TYPES.forEach(d=>{
+        if(!ds[a.id][d.key]) ds[a.id][d.key]=Array.from({length:12}, freshCell);
+        else ds[a.id][d.key] = ds[a.id][d.key].map(migrateCell);
+      });
+    }
+  });
+}
+
+async function init(){
+  for(const company of Object.keys(DEFAULT_COMPANIES)){
+    const defaultAccounts = JSON.parse(JSON.stringify(DEFAULT_COMPANIES[company].accounts));
+    let accounts = migrateAccounts(await loadJSON('accounts:'+company, null));
+    if(!accounts){ accounts = defaultAccounts; await saveJSON('accounts:'+company, accounts); }
+    state.accounts[company] = accounts;
+
+    let ds = await loadJSON('doc-status:'+company, null);
+    if(!ds){ ds = freshDocStatusFor(accounts); await saveJSON('doc-status:'+company, ds); }
+    state.docStatus[company] = ds;
+    ensureDocStatusCoverage(company);
+
+    let alerts = await loadJSON('alerts:'+company, null);
+    state.alerts[company] = alerts || [];
+  }
+  render();
+}
+
+/* ================= COMPUTATIONS ================= */
+function cellsOfAccount(company, accountId){
+  const ds = state.docStatus[company][accountId];
+  let cells=[]; DOC_TYPES.forEach(d=>cells=cells.concat(ds[d.key])); return cells;
+}
+function accountStats(company, accountId){
+  const cells = cellsOfAccount(company, accountId);
+  const applicable = cells.filter(c=>c.s!=='d');
+  const confirmed = cells.filter(c=>c.s==='c').length;
+  const sent = cells.filter(c=>c.s==='e').length;
+  const dispensed = cells.filter(c=>c.s==='d').length;
+  return {total:cells.length, applicable:applicable.length, confirmed, sent, dispensed};
+}
+function companyStats(company){
+  let total=0, confirmed=0, sent=0;
+  state.accounts[company].forEach(a=>{ const s=accountStats(company,a.id); total+=s.applicable; confirmed+=s.confirmed; sent+=s.sent; });
+  return {total, confirmed, sent, accounts: state.accounts[company].length};
+}
+
+/* ================= RENDER HELPERS ================= */
+function fmtDate(iso){ if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${d}/${m}/${y}`; }
+function todayISO(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function escapeHtml(str){ const d=document.createElement('div'); d.textContent=str||''; return d.innerHTML; }
+
+function render(){
+  document.body.className = 'theme-' + state.activeCompany.toLowerCase();
+  renderStats(); renderTabs(); renderAlerts(); renderAccounts();
+}
+
+function renderStats(){
+  let totalAccounts=0, totalConfirmed=0, totalSent=0, totalApplicable=0, totalAlerts=0;
+  Object.keys(DEFAULT_COMPANIES).forEach(c=>{
+    const s = companyStats(c);
+    totalAccounts+=s.accounts; totalConfirmed+=s.confirmed; totalSent+=s.sent; totalApplicable+=s.total;
+    totalAlerts += (state.alerts[c]||[]).length;
+  });
+  const pct = totalApplicable ? Math.round((totalConfirmed/totalApplicable)*100) : 0;
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-card"><div class="num">${totalAccounts}</div><div class="lbl">Contas bancárias monitoradas</div></div>
+    <div class="stat-card"><div class="num">${pct}%</div><div class="lbl">Documentos confirmados</div></div>
+    <div class="stat-card"><div class="num">${totalSent}</div><div class="lbl">Enviados, aguardando confirmação</div></div>
+    <div class="stat-card ${totalAlerts?'alert':''}"><div class="num">${totalAlerts}</div><div class="lbl">Alertas de novos bancos</div></div>
+  `;
+}
+
+function renderTabs(){
+  const el = document.getElementById('tabsRow');
+  el.innerHTML = Object.keys(DEFAULT_COMPANIES).map(c=>{
+    const info = DEFAULT_COMPANIES[c];
+    const s = companyStats(c);
+    const pct = s.total ? Math.round((s.confirmed/s.total)*100) : 0;
+    const alertCount = (state.alerts[c]||[]).length;
+    return `
+      <button class="tab tab-${c.toLowerCase()} ${state.activeCompany===c?'active':''}" data-company="${c}">
+        <span class="tab-strip"></span>
+        <div class="tab-name">${info.label} ${alertCount?`· <span style="color:var(--coral)">${alertCount} alerta${alertCount>1?'s':''}</span>`:''}</div>
+        <div class="tab-meta">${info.fullName} — ${s.accounts} contas</div>
+        <div class="bar"><span style="width:${pct}%"></span></div>
+      </button>`;
+  }).join('');
+  el.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click', ()=>{ state.activeCompany=btn.dataset.company; render(); }));
+}
+
+function renderAlerts(){
+  const company = state.activeCompany;
+  const alerts = state.alerts[company]||[];
+  const el = document.getElementById('alertSection');
+  if(alerts.length===0){ el.innerHTML=''; return; }
+  el.innerHTML = `<div class="alert-section-title">Novos bancos avisados pelo financeiro</div>` +
+    alerts.map(a=>`
+      <div class="alert-card">
+        <span class="badge-new">NOVO</span>
+        <div class="alert-body">
+          <div class="a-title">${escapeHtml(a.conta)} — ${escapeHtml(a.vinculo)} ${a.banco?`<span style="color:var(--ink-soft);font-weight:400;">(${escapeHtml(a.banco)})</span>`:''}</div>
+          <div class="a-meta">Enviado por ${escapeHtml(a.enviadoPor||'—')} em ${fmtDate(a.data)}</div>
+          ${a.observacao?`<div class="a-obs">${escapeHtml(a.observacao)}</div>`:''}
+          ${a.compararAlternativas?`<span class="alert-flag">Avaliar alternativas bancárias</span>`:''}
+        </div>
+        <div class="alert-actions">
+          <button class="btn primary" data-action="incorporate" data-id="${a.id}">Adicionar ao painel</button>
+          <button class="btn" data-action="discard" data-id="${a.id}">Descartar</button>
+        </div>
+      </div>
+    `).join('');
+  el.querySelectorAll('[data-action="incorporate"]').forEach(b=>b.addEventListener('click', ()=>incorporateAlert(company,b.dataset.id)));
+  el.querySelectorAll('[data-action="discard"]').forEach(b=>b.addEventListener('click', ()=>discardAlert(company,b.dataset.id)));
+}
+
+function renderAccounts(){
+  const company = state.activeCompany;
+  const accounts = state.accounts[company];
+  const el = document.getElementById('accountsContainer');
+  const visible = accounts.filter(a=>{
+    if(!state.pendingOnly) return true;
+    const s = accountStats(company, a.id);
+    return s.confirmed < s.applicable;
+  });
+  el.innerHTML = visible.length ? visible.map(a=>renderAccountCard(company,a)).join('') :
+    `<div class="empty-note">Nenhuma pendência encontrada — tudo confirmado. ✓</div>`;
+
+  el.querySelectorAll('.account-header').forEach(h=>{
+    h.addEventListener('click', ()=>{
+      const id = h.dataset.id;
+      if(state.expanded.has(id)) state.expanded.delete(id); else state.expanded.add(id);
+      renderAccounts();
+    });
+  });
+  el.querySelectorAll('.sq').forEach(p=>{
+    p.addEventListener('click', e=>{
+      e.stopPropagation();
+      if(p.classList.contains('disabled')) return;
+      const {company, account, doc, month, act} = p.dataset;
+      onSquareClick(company, account, doc, Number(month), act);
+    });
+  });
+  el.querySelectorAll('.no-toggle').forEach(elN=>{
+    elN.addEventListener('click', e=>e.stopPropagation());
+  });
+  el.querySelectorAll('.detail-banco').forEach(inp=>{
+    inp.addEventListener('blur', ()=>saveAccountField(company, inp.dataset.account, 'banco', inp.value.trim()));
+  });
+  el.querySelectorAll('.detail-status').forEach(sel=>{
+    sel.addEventListener('change', ()=>saveAccountField(company, sel.dataset.account, 'status', sel.value));
+  });
+  el.querySelectorAll('.detail-obs').forEach(ta=>{
+    ta.addEventListener('blur', ()=>saveAccountField(company, ta.dataset.account, 'observacao', ta.value.trim()));
+  });
+}
+
+function statusLabel(s){ return s==='e' ? 'Enviado' : s==='c' ? 'Confirmado' : s==='d' ? 'Dispensado' : ''; }
+function statusClass(s){ return s==='e'?'e':s==='c'?'c':s==='d'?'d':''; }
+
+function renderAccountCard(company, account){
+  const stats = accountStats(company, account.id);
+  const pct = stats.applicable ? Math.round((stats.confirmed/stats.applicable)*100) : 0;
+  const isOpen = state.expanded.has(account.id);
+  const monthsHeader = MONTHS.map((m,i)=>`<th class="${i===CURRENT_MONTH?'current':''}">${m}</th>`).join('');
+
+  const rows = DOC_TYPES.map(d=>{
+    const cells = state.docStatus[company][account.id][d.key];
+    const tds = cells.map((c,i)=>{
+      const eOn = c.s==='e' || c.s==='c';
+      const cOn = c.s==='c';
+      const dOn = c.s==='d';
+      const eDisabled = c.s==='c' || c.s==='d';
+      const cDisabled = c.s==='p' || c.s==='d';
+      const dDisabled = c.s==='c';
+      const eTitle = c.s==='p' ? 'Marcar como enviado' : c.s==='e' ? `Enviado em ${fmtDate(c.sd)} — clique para desmarcar` : c.s==='c' ? 'Enviado (confirmado)' : 'Indisponível — documento dispensado';
+      const cTitle = c.s==='e' ? 'Confirmar (requer senha)' : c.s==='c' ? `Confirmado em ${fmtDate(c.vd)} — clique para desfazer (requer senha)` : 'Confirme o envio primeiro';
+      const dTitle = c.s==='d' ? 'Dispensado — clique para reativar' : c.s==='c' ? 'Desfaça a confirmação antes de dispensar' : 'Marcar como dispensado (não existe / conta zerada)';
+      return `<td class="${i===CURRENT_MONTH?'current-col':''}">
+        <div class="cellbox">
+          <div class="sqrow">
+            <button class="sq sq-e ${eOn?'on':''} ${eDisabled?'disabled':''}" title="${eTitle}" data-company="${company}" data-account="${account.id}" data-doc="${d.key}" data-month="${i}" data-act="send">E</button>
+            <button class="sq sq-c ${cOn?'on':''} ${cDisabled?'disabled':''}" title="${cTitle}" data-company="${company}" data-account="${account.id}" data-doc="${d.key}" data-month="${i}" data-act="confirm">C</button>
+            <button class="sq sq-d ${dOn?'on':''} ${dDisabled?'disabled':''}" title="${dTitle}" data-company="${company}" data-account="${account.id}" data-doc="${d.key}" data-month="${i}" data-act="dispense">—</button>
+          </div>
+          <div class="cell-status ${statusClass(c.s)}">${statusLabel(c.s)}</div>
+        </div>
+      </td>`;
+    }).join('');
+    return `<tr><th>${d.label}</th>${tds}</tr>`;
+  }).join('');
+
+  const statusBadge = account.status==='zerada' ? `<span class="acct-status-badge zerada">Zerada</span>` :
+                       account.status==='encerrada' ? `<span class="acct-status-badge encerrada">Encerrada</span>` : '';
+
+  return `
+    <div class="account-card status-${account.status} ${isOpen?'open':''}">
+      <div class="account-header" data-id="${account.id}" role="button" tabindex="0" aria-expanded="${isOpen}">
+        <span class="acct-chip">${escapeHtml(account.conta)}</span>
+        <span class="acct-bank">${escapeHtml(account.banco)}</span>
+        <span class="acct-name">${escapeHtml(account.vinculo)}</span>
+        ${statusBadge}
+        <span class="acct-progress">
+          <span class="bar"><span style="width:${pct}%"></span></span>
+          <span class="txt">${stats.confirmed}/${stats.applicable} confirmados${stats.dispensed?` · ${stats.dispensed} dispensados`:''}</span>
+        </span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l5 4-5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="account-body">
+        <div class="table-scroll">
+          <table class="doc-table">
+            <thead><tr><th class="doc-col">Documento</th>${monthsHeader}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div class="detail-form no-toggle">
+          <div>
+            <label>Banco</label>
+            <input type="text" class="detail-banco" data-account="${account.id}" value="${escapeHtml(account.banco)}">
+          </div>
+          <div>
+            <label>Status da conta</label>
+            <select class="detail-status" data-account="${account.id}">
+              <option value="ativa" ${account.status==='ativa'?'selected':''}>Ativa</option>
+              <option value="zerada" ${account.status==='zerada'?'selected':''}>Zerada</option>
+              <option value="encerrada" ${account.status==='encerrada'?'selected':''}>Encerrada</option>
+            </select>
+          </div>
+          <div class="full">
+            <label>Observações da conta</label>
+            <textarea class="detail-obs" data-account="${account.id}" placeholder="Anotações sobre esta conta...">${escapeHtml(account.observacao)}</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ================= ACCOUNT FIELD SAVE ================= */
+async function saveAccountField(company, accountId, field, value){
+  const acc = state.accounts[company].find(a=>a.id===accountId);
+  if(!acc) return;
+  acc[field] = value;
+  await saveJSON('accounts:'+company, state.accounts[company]);
+  showToast('Salvo.');
+  if(field==='status') renderAccounts();
+}
+
+/* ================= CELL ACTIONS ================= */
+function onSquareClick(company, accountId, docKey, month, act){
+  const cell = state.docStatus[company][accountId][docKey][month];
+  if(act==='send'){
+    if(cell.s==='p'){ cell.s='e'; cell.sd=todayISO(); saveJSON('doc-status:'+company, state.docStatus[company]); showToast('Marcado como enviado.'); renderAccounts(); renderStats(); renderTabs(); }
+    else if(cell.s==='e'){ cell.s='p'; cell.sd=null; saveJSON('doc-status:'+company, state.docStatus[company]); showToast('Desmarcado.'); renderAccounts(); renderStats(); renderTabs(); }
+  }else if(act==='confirm'){
+    if(cell.s==='e'){
+      openPasswordModal({title:'Confirmar documento', sub:'Confirme a senha para validar que este documento foi recebido e está correto.',
+        onSuccess:()=>{ cell.s='c'; cell.vd=todayISO(); saveJSON('doc-status:'+company, state.docStatus[company]); showToast('Documento confirmado.'); renderAccounts(); renderStats(); renderTabs(); }});
+    }else if(cell.s==='c'){
+      openPasswordModal({title:'Desfazer confirmação', sub:'Confirme a senha para voltar este documento ao status "enviado".',
+        onSuccess:()=>{ cell.s='e'; cell.vd=null; saveJSON('doc-status:'+company, state.docStatus[company]); showToast('Confirmação desfeita.'); renderAccounts(); renderStats(); renderTabs(); }});
+    }
+  }else if(act==='dispense'){
+    if(cell.s==='p'){ cell.s='d'; }
+    else if(cell.s==='d'){ cell.s='p'; }
+    else if(cell.s==='e'){ if(!confirm('Isso vai remover o status de enviado e marcar como dispensado. Continuar?')) return; cell.s='d'; cell.sd=null; }
+    else return;
+    saveJSON('doc-status:'+company, state.docStatus[company]);
+    showToast(cell.s==='d' ? 'Documento dispensado.' : 'Documento reativado.');
+    renderAccounts(); renderStats(); renderTabs();
+  }
+}
+
+/* ================= PASSWORD MODAL ================= */
+const pwOverlay = document.getElementById('pwOverlay');
+const pwInput = document.getElementById('pwInput');
+const pwError = document.getElementById('pwError');
+function openPasswordModal({title, sub, onSuccess}){
+  document.getElementById('pwTitle').textContent = title;
+  document.getElementById('pwSub').textContent = sub;
+  pwInput.value=''; pwError.classList.remove('show'); pwAction = onSuccess;
+  pwOverlay.classList.add('show'); setTimeout(()=>pwInput.focus(), 30);
+}
+function closePasswordModal(){ pwOverlay.classList.remove('show'); pwAction=null; }
+document.getElementById('pwCancel').addEventListener('click', closePasswordModal);
+document.getElementById('pwConfirm').addEventListener('click', confirmPassword);
+pwInput.addEventListener('keydown', e=>{ if(e.key==='Enter') confirmPassword(); });
+pwOverlay.addEventListener('click', e=>{ if(e.target===pwOverlay) closePasswordModal(); });
+function confirmPassword(){
+  if(pwInput.value === VALID_PASSWORD){ const fn=pwAction; closePasswordModal(); if(fn) fn(); }
+  else{ pwError.classList.add('show'); pwInput.value=''; pwInput.focus(); }
+}
+
+/* ================= NEW BANK MODAL ================= */
+const bankOverlay = document.getElementById('bankOverlay');
+document.getElementById('newBankBtn').addEventListener('click', ()=>{
+  document.getElementById('bkConta').value='';
+  document.getElementById('bkVinculo').value='';
+  document.getElementById('bkBanco').value='Caixa Econômica';
+  document.getElementById('bkSender').value='';
+  document.getElementById('bkDate').value=todayISO();
+  document.getElementById('bkObs').value='';
+  document.getElementById('bkCompare').checked=false;
+  bankOverlay.classList.add('show');
+});
+document.getElementById('bkCancel').addEventListener('click', ()=>bankOverlay.classList.remove('show'));
+bankOverlay.addEventListener('click', e=>{ if(e.target===bankOverlay) bankOverlay.classList.remove('show'); });
+document.getElementById('bkConfirm').addEventListener('click', async ()=>{
+  const conta = document.getElementById('bkConta').value.trim();
+  const vinculo = document.getElementById('bkVinculo').value.trim();
+  if(!conta || !vinculo){ showToast('Informe ao menos a conta e o vínculo.', true); return; }
+  const alert = {
+    id:'al-'+Date.now()+'-'+Math.floor(Math.random()*1000),
+    conta, vinculo,
+    banco: document.getElementById('bkBanco').value.trim() || 'Caixa Econômica',
+    enviadoPor: document.getElementById('bkSender').value.trim(),
+    data: document.getElementById('bkDate').value || todayISO(),
+    observacao: document.getElementById('bkObs').value.trim(),
+    compararAlternativas: document.getElementById('bkCompare').checked,
+  };
+  const company = state.activeCompany;
+  state.alerts[company].push(alert);
+  await saveJSON('alerts:'+company, state.alerts[company]);
+  bankOverlay.classList.remove('show');
+  showToast('Alerta de novo banco registrado.');
+  render();
+});
+
+async function incorporateAlert(company, alertId){
+  const alerts = state.alerts[company];
+  const idx = alerts.findIndex(a=>a.id===alertId);
+  if(idx===-1) return;
+  const a = alerts[idx];
+  const newId = 'new-'+Date.now()+'-'+Math.floor(Math.random()*1000);
+  state.accounts[company].push({id:newId, conta:a.conta, vinculo:a.vinculo, banco:a.banco||'Caixa Econômica', observacao:'', status:'ativa'});
+  state.docStatus[company][newId] = {};
+  DOC_TYPES.forEach(d=>{ state.docStatus[company][newId][d.key] = Array.from({length:12}, freshCell); });
+  alerts.splice(idx,1);
+  await saveJSON('accounts:'+company, state.accounts[company]);
+  await saveJSON('doc-status:'+company, state.docStatus[company]);
+  await saveJSON('alerts:'+company, alerts);
+  showToast('Conta adicionada ao painel.');
+  render();
+}
+async function discardAlert(company, alertId){
+  if(!confirm('Descartar este alerta de novo banco?')) return;
+  state.alerts[company] = state.alerts[company].filter(a=>a.id!==alertId);
+  await saveJSON('alerts:'+company, state.alerts[company]);
+  showToast('Alerta descartado.');
+  render();
+}
+
+/* ================= TOOLBAR ================= */
+document.getElementById('expandAllBtn').addEventListener('click', ()=>{
+  state.accounts[state.activeCompany].forEach(a=>state.expanded.add(a.id)); renderAccounts();
+});
+document.getElementById('collapseAllBtn').addEventListener('click', ()=>{
+  state.accounts[state.activeCompany].forEach(a=>state.expanded.delete(a.id)); renderAccounts();
+});
+document.getElementById('pendingFilter').addEventListener('change', e=>{ state.pendingOnly=e.target.checked; renderAccounts(); });
+
+/* ================= TOAST ================= */
+let toastTimer=null;
+function showToast(msg, isError){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = isError ? 'var(--coral)' : 'var(--primary-deep)';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+init();
+</script>
+</body>
+</html>
